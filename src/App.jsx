@@ -1,18 +1,7 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
-  X,
-  Code2,
-  Mail,
-  Check,
-  Gamepad2,
-  Music2,
-  MessageCircle,
-  Camera,
-  Video,
-  UsersRound,
-  Sparkles,
-  ArrowDownRight,
+  X, Code2, Mail, Check, Gamepad2, Music2, MessageCircle,
+  Camera, Video, UsersRound, Sparkles, ArrowDownRight,
 } from "lucide-react";
 import avatar from "./assets/xatt-avatar.png";
 import "./App.css";
@@ -51,14 +40,9 @@ function App() {
 
   return (
     <main className="site-shell" id="home">
-      <div className="space-noise" aria-hidden="true" />
-      <div className="ambient ambient-one" />
-      <div className="ambient ambient-two" />
-      <div className="ambient ambient-three" />
-      <div className="stars stars-one" />
-      <div className="stars stars-two" />
-      <div className="shooting-star shooting-star-one" />
-      <div className="shooting-star shooting-star-two" />
+      <div className="ambient ambient-one" aria-hidden="true" />
+      <div className="ambient ambient-two" aria-hidden="true" />
+      <div className="star-field" aria-hidden="true" />
 
       <header className="topbar">
         <a href="#home" className="wordmark">xatt<span>.</span></a>
@@ -66,92 +50,42 @@ function App() {
       </header>
 
       <section className="hero-section">
-        <div className="hero-grid-glow" aria-hidden="true" />
-        <motion.div
-          className="avatar-stage"
-          initial={{ opacity: 0, scale: .88, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: .85, ease: "easeOut" }}
-        >
-          <div className="orbit orbit-a"><span className="orbit-satellite satellite-a" /></div>
-          <div className="orbit orbit-b"><span className="orbit-satellite satellite-b" /></div>
-          <div className="orbit orbit-c" />
-          <span className="spark spark-a">✦</span>
-          <span className="spark spark-b">✧</span>
-          <span className="spark spark-c">✦</span>
-          <motion.div
-            className="avatar-ring"
-            animate={{ y: [0, -8, 0], rotate: [0, 1.2, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <div className="avatar-inner-glow" />
-            <img src={avatar} alt="XATT avatar" />
-          </motion.div>
+        <div className="avatar-stage" aria-label="XATT avatar">
+          <div className="orbit orbit-a" aria-hidden="true" />
+          <div className="orbit orbit-b" aria-hidden="true" />
+          <span className="orbit-dot" aria-hidden="true" />
+          <div className="avatar-ring"><img src={avatar} alt="XATT avatar" fetchPriority="high" /></div>
           <span className="orbit-label orbit-label-left">ONLINE / 24</span>
           <span className="orbit-label orbit-label-right">EST. 2005</span>
-        </motion.div>
+        </div>
 
-        <motion.div
-          className="intro-copy"
-          initial={{ opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: .2, duration: .7 }}
-        >
+        <div className="intro-copy">
           <div className="availability"><span /> SOFTWARE ENGINEERING STUDENT</div>
           <h1>Hey, I'm <span>XATT</span><span className="wave">✦</span></h1>
           <h2>Developer <i>•</i> Creator <i>•</i> Explorer</h2>
           <p>Chào mừng đến với góc không gian của mình.<br className="desktop-break" /> Một chút công nghệ, sáng tạo và những điều mình yêu thích.</p>
           <div className="hero-actions">
-            <button className="pill-button primary" onClick={() => setAboutOpen(true)}>
-              <Sparkles size={17} /> About me
-            </button>
-            <a className="pill-button outline" href="#games">
-              <Gamepad2 size={17} /> Explore games <ArrowDownRight size={15} />
-            </a>
+            <button className="pill-button primary" onClick={() => setAboutOpen(true)}><Sparkles size={17} /> About me</button>
+            <a className="pill-button outline" href="#games"><Gamepad2 size={17} /> Explore games <ArrowDownRight size={15} /></a>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          className="social-dock-wrap"
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: .42, duration: .65 }}
-        >
+        <div className="social-dock-wrap">
           <div className="social-dock-heading"><span /> FIND ME IN THE UNIVERSE <span /></div>
           <nav className="social-dock" aria-label="Social media links">
-            {socials.map(({ label, href, icon: Icon, type, detail }, index) => (
-              <motion.a
-                key={label}
-                className={`social-orb ${type}`}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${label} — ${detail}`}
-                title={`${label} · ${detail}`}
-                initial={{ opacity: 0, scale: .7 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: .48 + index * .055, type: "spring", stiffness: 230, damping: 17 }}
-                whileHover={{ y: -6, scale: 1.08 }}
-                whileTap={{ scale: .94 }}
-              >
-                <Icon size={20} strokeWidth={1.8} />
-                <span className="social-tooltip">{label}</span>
-              </motion.a>
+            {socials.map(({ label, href, icon: Icon, type, detail }) => (
+              <a key={label} className={`social-card ${type}`} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} — ${detail}`}>
+                <span className="social-icon"><Icon size={21} strokeWidth={1.9} /></span>
+                <span className="social-name">{label}</span>
+              </a>
             ))}
-            <motion.button
-              className="social-orb discord"
-              onClick={copyDiscord}
-              aria-label="Copy Discord username"
-              title="Copy Discord username"
-              whileHover={{ y: -6, scale: 1.08 }}
-              whileTap={{ scale: .94 }}
-            >
-              {copied ? <Check size={20} /> : <MessageCircle size={20} strokeWidth={1.8} />}
-              <span className="social-tooltip">{copied ? "Copied!" : "Discord · xatt_218"}</span>
-            </motion.button>
+            <button className="social-card discord" onClick={copyDiscord} aria-label="Copy Discord username">
+              <span className="social-icon">{copied ? <Check size={21} /> : <MessageCircle size={21} />}</span>
+              <span className="social-name">{copied ? "Copied!" : "Discord"}</span>
+            </button>
           </nav>
-          <p className="discord-status">{copied ? "Đã sao chép Discord: xatt_218" : "Chạm vào biểu tượng để kết nối · Discord: xatt_218"}</p>
-        </motion.div>
+          <p className="discord-status">{copied ? "Đã sao chép Discord: xatt_218" : "Chạm để kết nối · Discord: xatt_218"}</p>
+        </div>
         <a className="scroll-cue" href="#games"><span /> SCROLL TO EXPLORE</a>
       </section>
 
@@ -159,33 +93,23 @@ function App() {
         <div className="section-title">
           <div>
             <span className="section-kicker">TRANSMISSION / 002</span>
-            <h2>My little universe<span>.</span></h2>
-            <p>Những thế giới mình đang khám phá</p>
+            <h2>My game collection<span>.</span></h2>
+            <p>Một vài thế giới game mình yêu thích</p>
           </div>
-          <span className="playing-state"><i /> CURRENTLY PLAYING</span>
+          <span className="playing-state"><i /> GAME LIBRARY</span>
         </div>
         <div className="game-grid">
-          {games.map((game, index) => (
-            <motion.article
-              key={game.name}
-              className={`game-card ${game.tone}`}
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: .15 }}
-              transition={{ delay: index * .08, duration: .45 }}
-              whileHover={{ y: -7, rotateX: 2, rotateY: -2 }}
-            >
+          {games.map((game) => (
+            <article key={game.name} className={`game-card ${game.tone}`}>
               <div className="game-art">
-                <img src={game.image} alt={`${game.name} game artwork`} loading="lazy" />
+                <img src={game.image} alt={`${game.name} game artwork`} loading="lazy" decoding="async" />
                 <span className="game-number">{game.number}</span>
-                <span className="game-art-shade" />
-                <span className="game-art-glint" />
               </div>
               <div className="game-info">
                 <div><h3>{game.name}</h3><p>{game.genre}</p></div>
-                <span className="game-arrow">↗</span>
+                <span className="game-arrow" aria-hidden="true">↗</span>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </section>
@@ -197,36 +121,19 @@ function App() {
         <p>Made with <span>♡</span> by XATT</p>
       </footer>
 
-      <AnimatePresence>
-        {aboutOpen && (
-          <motion.div
-            className="modal-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setAboutOpen(false)}
-          >
-            <motion.div
-              className="about-modal"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="about-title"
-              initial={{ opacity: 0, y: 18, scale: .96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: .97 }}
-              onClick={e => e.stopPropagation()}
-            >
-              <button className="modal-close" onClick={() => setAboutOpen(false)} aria-label="Close"><X size={20} /></button>
-              <img src={avatar} alt="XATT" />
-              <span className="eyebrow">A LITTLE ABOUT ME</span>
-              <h2 id="about-title">Hey, I'm XATT.</h2>
-              <p>Mình là sinh viên Công nghệ phần mềm, yêu thích phát triển web, trải nghiệm 3D và khám phá những ý tưởng sáng tạo.</p>
-              <div className="skill-chips"><span>Frontend</span><span>React</span><span>3D Web</span><span>AI</span></div>
-              <a href="mailto:sinbadx2182005@gmail.com" className="modal-contact">Say hello <Mail size={16} /></a>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {aboutOpen && (
+        <div className="modal-backdrop" onClick={() => setAboutOpen(false)}>
+          <div className="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-title" onClick={(event) => event.stopPropagation()}>
+            <button className="modal-close" onClick={() => setAboutOpen(false)} aria-label="Close"><X size={20} /></button>
+            <img src={avatar} alt="XATT" />
+            <span className="eyebrow">A LITTLE ABOUT ME</span>
+            <h2 id="about-title">Hey, I'm XATT.</h2>
+            <p>Mình là sinh viên Công nghệ phần mềm, yêu thích phát triển web, trải nghiệm 3D và khám phá những ý tưởng sáng tạo.</p>
+            <div className="skill-chips"><span>Frontend</span><span>React</span><span>3D Web</span><span>AI</span></div>
+            <a href="mailto:sinbadx2182005@gmail.com" className="modal-contact">Say hello <Mail size={16} /></a>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
