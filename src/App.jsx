@@ -3,7 +3,7 @@ import {
   X, Code2, Mail, Check, Music2, MessageCircle, Camera, Video, UsersRound,
   Play, Pause, SkipBack, SkipForward, Volume2, Music, ListMusic,
 } from "lucide-react";
-import avatar from "./assets/xatt-avatar.png";
+import avatar from "./assets/xatt-avatar.webp";
 import "./App.css";
 
 const socials = [

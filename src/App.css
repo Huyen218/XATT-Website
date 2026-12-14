@@ -586,7 +586,6 @@
   transition: opacity .85s cubic-bezier(.2,.72,.2,1),
               transform .9s cubic-bezier(.16,.78,.22,1),
               filter .85s ease;
-  will-change: opacity, transform, filter;
 }
 .scroll-reveal.is-visible {
   opacity: 1;
@@ -737,4 +736,18 @@
   .galaxy-bridge { height: 125px; }
   .galaxy-bridge::before, .galaxy-bridge::after { opacity: .14; }
   .galaxy-bridge-ring { box-shadow: 0 0 10px rgba(105, 140, 255, .1); }
+}
+
+
+/* Final mobile and rendering polish: avoid keeping every reveal on a GPU layer. */
+@media (max-width: 760px) {
+  .scroll-reveal { transition-duration: .55s, .6s, .55s; }
+  .galaxy-bridge { contain: layout paint; }
+  .ambient { filter: blur(34px); }
+  .game-card { transform: none; }
+}
+@media (hover: none) {
+  .social-card:hover, .game-card:hover { transform: none; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
 }
