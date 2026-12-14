@@ -457,3 +457,68 @@
 @media (prefers-reduced-motion: reduce) {
   .star-field, .star-field-far, .star-field::after, .star-field-far::after { animation:none!important; }
 }
+
+/* XATT hero: keep only the signature greeting under the avatar. */
+.intro-copy { margin-top: 4px; }
+.intro-copy .hero-greeting {
+  margin: 0;
+  font-size: clamp(46px, 6.5vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -3.8px;
+  font-weight: 850;
+  text-wrap: balance;
+  text-shadow: 0 8px 34px rgba(112, 151, 255, .12);
+}
+.intro-copy .hero-greeting > span:first-child {
+  background: linear-gradient(100deg, #a9c7ff 8%, #d7c4ff 43%, #8ce0df 78%, #a9c7ff 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.intro-copy .hero-greeting .wave {
+  display: inline-block;
+  margin-left: 10px;
+  color: #c8d8ff;
+  font-size: .38em;
+  vertical-align: top;
+  animation: greeting-sparkle 3.8s ease-in-out infinite;
+}
+@keyframes greeting-sparkle {
+  0%, 100% { opacity: .55; transform: translateY(2px) rotate(0deg) scale(.88); }
+  50% { opacity: 1; transform: translateY(-3px) rotate(22deg) scale(1.12); }
+}
+
+/* Game cards are display-only: artwork and names are visible without click/modal. */
+.game-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: default;
+  transform-style: flat;
+}
+.game-card:hover {
+  animation: gentle-hover 7s ease-in-out infinite;
+  transform: translateY(-3px);
+  border-color: #8da9df88;
+  box-shadow: 0 14px 32px #708ce51c;
+}
+.game-card:hover .game-art img { transform: scale(1.035); filter: saturate(1.06); }
+.game-art { height: 172px; }
+.game-art img { object-position: center; }
+.game-arrow, .game-view-label { display: none !important; }
+.game-info { min-height: 68px; }
+@media (max-width: 760px) {
+  .intro-copy .hero-greeting { font-size: clamp(40px, 10vw, 56px); letter-spacing: -2.4px; }
+  .game-art { height: 142px; }
+}
+@media (max-width: 390px) {
+  .intro-copy .hero-greeting { font-size: 38px; letter-spacing: -2px; }
+  .game-art { height: 124px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-copy .hero-greeting .wave { animation: none !important; }
+}

@@ -35,7 +35,6 @@ function App() {
   const [aboutOpen, setAboutOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [motionLevel, setMotionLevel] = useState("balanced");
-  const [selectedGame, setSelectedGame] = useState(null);
   const [tracks, setTracks] = useState([]);
   const [playlistLoading, setPlaylistLoading] = useState(true);
   const [playlistError, setPlaylistError] = useState(false);
@@ -152,10 +151,7 @@ function App() {
         </div>
 
         <div className="intro-copy">
-          <div className="availability"><span /> SOFTWARE ENGINEERING STUDENT</div>
-          <h1>Hey, I'm <span>XATT</span><span className="wave">✦</span></h1>
-          <h2>Developer <i>•</i> Creator <i>•</i> Explorer</h2>
-          <p>Chào mừng đến với góc không gian của mình.<br className="desktop-break" /> Một chút công nghệ, sáng tạo và những điều mình yêu thích.</p>
+          <h1 className="hero-greeting">Hey, I'm <span>XATT</span><span className="wave">✦</span></h1>
         </div>
 
         <div className="social-dock-wrap">
@@ -188,17 +184,15 @@ function App() {
         </div>
         <div className="game-grid">
           {games.map((game) => (
-            <button type="button" key={game.name} className={`game-card ${game.tone}`} onClick={() => setSelectedGame(game)} aria-label={`Xem thông tin ${game.name}`}>
+            <article key={game.name} className={`game-card ${game.tone}`}>
               <div className="game-art">
                 <img src={game.image} alt={`${game.name} game artwork`} loading="lazy" decoding="async" />
                 <span className="game-number">{game.number}</span>
-                <span className="game-view-label">EXPLORE GAME ↗</span>
               </div>
               <div className="game-info">
                 <div><h3>{game.name}</h3><p>{game.genre}</p></div>
-                <span className="game-arrow" aria-hidden="true">↗</span>
               </div>
-            </button>
+            </article>
           ))}
         </div>
       </section>
@@ -234,19 +228,6 @@ function App() {
         {currentTrack && <audio ref={audioRef} src={currentTrack.src} preload="metadata" onTimeUpdate={(event) => setProgress(event.currentTarget.currentTime)} onLoadedMetadata={(event) => setDuration(event.currentTarget.duration || 0)} onEnded={() => changeTrack(1)} />}
         {!tracks.length && !playlistLoading && !playlistError && <p className="music-empty">Playlist sẽ được XATT cập nhật sớm.</p>}
       </section>
-
-      {selectedGame && (
-        <div className="modal-backdrop" onClick={() => setSelectedGame(null)}>
-          <div className="game-modal" role="dialog" aria-modal="true" aria-labelledby="game-modal-title" onClick={(event) => event.stopPropagation()}>
-            <button className="modal-close" onClick={() => setSelectedGame(null)} aria-label="Close"><X size={20} /></button>
-            <img className="game-modal-art" src={selectedGame.image} alt={selectedGame.name} />
-            <span className="eyebrow">GAME COLLECTION / {selectedGame.number}</span>
-            <h2 id="game-modal-title">{selectedGame.name}</h2>
-            <p className="game-modal-genre">{selectedGame.genre}</p>
-            <p className="game-modal-description">{selectedGame.description}</p>
-          </div>
-        </div>
-      )}
 
       {aboutOpen && (
         <div className="modal-backdrop" onClick={() => setAboutOpen(false)}>
