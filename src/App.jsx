@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
-  X, Code2, Mail, Check, Music2, MessageCircle,
-  Camera, Video, UsersRound, Sparkles,
+  X, Code2, Mail, Check, Music2, MessageCircle, Camera, Video, UsersRound,
+  Play, Pause, SkipBack, SkipForward, Volume2, Upload, Music,
 } from "lucide-react";
 import avatar from "./assets/xatt-avatar.png";
 import "./App.css";
@@ -18,16 +18,34 @@ const socials = [
 ];
 
 const games = [
-  { name: "Liên Quân", genre: "MOBA · 5v5", image: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c4/ca/f6/c4caf66c-cd27-efda-fdd5-7f7f87535663/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/1024x1024bb.png", tone: "arena", number: "01" },
-  { name: "Geometry Dash", genre: "Rhythm · Platformer", image: "https://cxl-web-prod-uploads.s3.amazonaws.com/public/11a6762e8d7ac05e93963afe9f97306daab422fd.png", tone: "geometry", number: "02" },
-  { name: "Dragon City", genre: "Simulation · Collection", image: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cb/b0/1b/cbb01ba9-7096-73db-56db-f45394ea0fdf/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/1024x1024wd.png", tone: "dragon", number: "03" },
-  { name: "Clash of Critters", genre: "Strategy · Collection", image: "https://dl.memuplay.com/new_market/img/com.farlightgames.pgame.gp.icon.2026-04-22-00-57-56.png", tone: "critters", number: "04" },
+  { name: "Liên Quân", genre: "MOBA · 5v5", image: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c4/ca/f6/c4caf66c-cd27-efda-fdd5-7f7f87535663/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/1024x1024bb.png", tone: "arena", number: "01", description: "Những trận đấu chiến thuật 5v5, phối hợp đồng đội và lựa chọn tướng phù hợp." },
+  { name: "Geometry Dash", genre: "Rhythm · Platformer", image: "https://cxl-web-prod-uploads.s3.amazonaws.com/public/11a6762e8d7ac05e93963afe9f97306daab422fd.png", tone: "geometry", number: "02", description: "Thử thách phản xạ với nhịp nhạc, chướng ngại vật và những màn chơi đầy thử thách." },
+  { name: "Dragon City", genre: "Simulation · Collection", image: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cb/b0/1b/cbb01ba9-7096-73db-56db-f45394ea0fdf/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/1024x1024wd.png", tone: "dragon", number: "03", description: "Xây dựng thành phố rồng, sưu tầm những loài rồng và phát triển hòn đảo của riêng mình." },
+  { name: "Clash of Critters", genre: "Strategy · Collection", image: "https://dl.memuplay.com/new_market/img/com.farlightgames.pgame.gp.icon.2026-04-22-00-57-56.png", tone: "critters", number: "04", description: "Một thế giới sưu tầm sinh vật và xây dựng đội hình theo phong cách chiến thuật." },
 ];
+
+function formatTime(value) {
+  if (!Number.isFinite(value)) return "0:00";
+  const minutes = Math.floor(value / 60);
+  const seconds = Math.floor(value % 60).toString().padStart(2, "0");
+  return `${minutes}:${seconds}`;
+}
 
 function App() {
   const [aboutOpen, setAboutOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [motionLevel, setMotionLevel] = useState("balanced");
+  const [selectedGame, setSelectedGame] = useState(null);
+  const [tracks, setTracks] = useState([]);
+  const [trackIndex, setTrackIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [volume, setVolume] = useState(0.7);
+  const [progress, setProgress] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const audioRef = useRef(null);
+  const fileInputRef = useRef(null);
+  const mainRef = useRef(null);
+  const currentTrack = tracks[trackIndex];
 
   useEffect(() => {
     const getMotionLevel = () => {
@@ -36,26 +54,39 @@ function App() {
       const saveData = nav.connection?.saveData === true;
       const memory = typeof nav.deviceMemory === "number" ? nav.deviceMemory : null;
       const cores = typeof nav.hardwareConcurrency === "number" ? nav.hardwareConcurrency : null;
-
-      if (reducedMotion || saveData || (memory !== null && memory <= 4) || (cores !== null && cores <= 4)) {
-        return "lite";
-      }
-      if (memory !== null && memory >= 8 && cores !== null && cores >= 8) {
-        return "full";
-      }
+      if (reducedMotion || saveData || (memory !== null && memory <= 4) || (cores !== null && cores <= 4)) return "lite";
+      if (memory !== null && memory >= 8 && cores !== null && cores >= 8) return "full";
       return "balanced";
     };
-
     const updateMotion = () => setMotionLevel(getMotionLevel());
     updateMotion();
-    const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    motionPreference?.addEventListener?.("change", updateMotion);
+    const preference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    preference?.addEventListener?.("change", updateMotion);
     window.addEventListener("pageshow", updateMotion);
     return () => {
-      motionPreference?.removeEventListener?.("change", updateMotion);
+      preference?.removeEventListener?.("change", updateMotion);
       window.removeEventListener("pageshow", updateMotion);
     };
   }, []);
+
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.volume = volume;
+  }, [volume, currentTrack]);
+
+  useEffect(() => {
+    if (!audioRef.current || !currentTrack) return;
+    if (isPlaying) audioRef.current.play().catch(() => setIsPlaying(false));
+    else audioRef.current.pause();
+  }, [isPlaying, currentTrack]);
+
+  const handlePointerMove = (event) => {
+    if (!mainRef.current || window.matchMedia?.("(hover: none)").matches) return;
+    const rect = mainRef.current.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+    const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+    mainRef.current.style.setProperty("--pointer-x", `${(x * 22).toFixed(1)}px`);
+    mainRef.current.style.setProperty("--pointer-y", `${(y * 16).toFixed(1)}px`);
+  };
 
   const copyDiscord = async () => {
     try {
@@ -67,11 +98,40 @@ function App() {
     }
   };
 
+  const addTracks = (event) => {
+    const files = Array.from(event.target.files || []).filter((file) => file.type.startsWith("audio/"));
+    if (!files.length) return;
+    const added = files.map((file) => ({ name: file.name.replace(/\.[^.]+$/, ""), url: URL.createObjectURL(file) }));
+    setTracks((previous) => [...previous, ...added]);
+    if (tracks.length === 0) {
+      setTrackIndex(0);
+      setIsPlaying(false);
+    }
+    event.target.value = "";
+  };
+
+  const changeTrack = (step) => {
+    if (!tracks.length) return;
+    setTrackIndex((index) => (index + step + tracks.length) % tracks.length);
+    setProgress(0);
+    setDuration(0);
+  };
+
+  const togglePlayback = () => {
+    if (!tracks.length) {
+      fileInputRef.current?.click();
+      return;
+    }
+    setIsPlaying((playing) => !playing);
+  };
+
   return (
-    <main className={`site-shell motion-${motionLevel}`} id="home" data-motion={motionLevel}>
+    <main ref={mainRef} onPointerMove={handlePointerMove} className={`site-shell motion-${motionLevel}`} id="home" data-motion={motionLevel}>
+      <div className="space-depth" aria-hidden="true" />
       <div className="ambient ambient-one" aria-hidden="true" />
       <div className="ambient ambient-two" aria-hidden="true" />
       <div className="star-field" aria-hidden="true" />
+      <div className="star-field star-field-far" aria-hidden="true" />
 
       <header className="topbar">
         <a href="#home" className="wordmark">xatt<span>.</span></a>
@@ -125,16 +185,17 @@ function App() {
         </div>
         <div className="game-grid">
           {games.map((game) => (
-            <article key={game.name} className={`game-card ${game.tone}`}>
+            <button type="button" key={game.name} className={`game-card ${game.tone}`} onClick={() => setSelectedGame(game)} aria-label={`Xem thông tin ${game.name}`}>
               <div className="game-art">
                 <img src={game.image} alt={`${game.name} game artwork`} loading="lazy" decoding="async" />
                 <span className="game-number">{game.number}</span>
+                <span className="game-view-label">EXPLORE GAME ↗</span>
               </div>
               <div className="game-info">
                 <div><h3>{game.name}</h3><p>{game.genre}</p></div>
                 <span className="game-arrow" aria-hidden="true">↗</span>
               </div>
-            </article>
+            </button>
           ))}
         </div>
       </section>
@@ -145,6 +206,44 @@ function App() {
         <h2>See you out there<span>.</span></h2>
         <p>Made with <span>♡</span> by XATT</p>
       </footer>
+
+      <section className="music-player" aria-label="Music player">
+        <div className="music-player-main">
+          <div className="music-cover"><Music size={20} /></div>
+          <div className="music-track-info">
+            <strong>{currentTrack?.name || "Your space, your soundtrack"}</strong>
+            <span>{currentTrack ? `LOCAL LIBRARY · ${trackIndex + 1}/${tracks.length}` : "Chọn nhạc từ thiết bị của bạn"}</span>
+          </div>
+          <div className="music-controls">
+            <button type="button" onClick={() => changeTrack(-1)} disabled={!tracks.length} aria-label="Previous track"><SkipBack size={17} /></button>
+            <button type="button" className="music-play" onClick={togglePlayback} aria-label={isPlaying ? "Pause" : "Play"}>{isPlaying ? <Pause size={17} /> : <Play size={17} />}</button>
+            <button type="button" onClick={() => changeTrack(1)} disabled={!tracks.length} aria-label="Next track"><SkipForward size={17} /></button>
+          </div>
+          <button type="button" className="music-upload" onClick={() => fileInputRef.current?.click()} aria-label="Add music"><Upload size={17} /><span>ADD MUSIC</span></button>
+          <input ref={fileInputRef} className="music-file-input" type="file" accept="audio/*" multiple onChange={addTracks} />
+        </div>
+        <div className="music-player-bottom">
+          <span>{formatTime(progress)}</span>
+          <input className="music-progress" type="range" min="0" max={duration || 0} step="0.1" value={Math.min(progress, duration || 0)} onChange={(event) => { const next = Number(event.target.value); setProgress(next); if (audioRef.current) audioRef.current.currentTime = next; }} disabled={!currentTrack || !duration} aria-label="Playback progress" />
+          <span>{formatTime(duration)}</span>
+          <Volume2 size={15} />
+          <input className="music-volume" type="range" min="0" max="1" step="0.01" value={volume} onChange={(event) => setVolume(Number(event.target.value))} aria-label="Volume" />
+        </div>
+        {currentTrack && <audio ref={audioRef} src={currentTrack.url} onTimeUpdate={(event) => setProgress(event.currentTarget.currentTime)} onLoadedMetadata={(event) => setDuration(event.currentTarget.duration || 0)} onEnded={() => changeTrack(1)} />}
+      </section>
+
+      {selectedGame && (
+        <div className="modal-backdrop" onClick={() => setSelectedGame(null)}>
+          <div className="game-modal" role="dialog" aria-modal="true" aria-labelledby="game-modal-title" onClick={(event) => event.stopPropagation()}>
+            <button className="modal-close" onClick={() => setSelectedGame(null)} aria-label="Close"><X size={20} /></button>
+            <img className="game-modal-art" src={selectedGame.image} alt={selectedGame.name} />
+            <span className="eyebrow">GAME COLLECTION / {selectedGame.number}</span>
+            <h2 id="game-modal-title">{selectedGame.name}</h2>
+            <p className="game-modal-genre">{selectedGame.genre}</p>
+            <p className="game-modal-description">{selectedGame.description}</p>
+          </div>
+        </div>
+      )}
 
       {aboutOpen && (
         <div className="modal-backdrop" onClick={() => setAboutOpen(false)}>

@@ -272,3 +272,69 @@
   }
   .social-card::after, .game-card::after { display: none !important; }
 }
+
+/* XATT upgrade: interactive depth, game cards and compact local music player. */
+.site-shell { --pointer-x: 0px; --pointer-y: 0px; }
+.space-depth { position:absolute; z-index:-2; inset:0; pointer-events:none; opacity:.8; background:radial-gradient(ellipse at calc(50% + var(--pointer-x)) calc(20% + var(--pointer-y)),#8cff5d18,transparent 34%),radial-gradient(ellipse at 18% 58%,#1e887522,transparent 32%),radial-gradient(ellipse at 88% 78%,#9dff4b12,transparent 30%); transition:background .25s ease-out; }
+.star-field { background-size:100% 100%,100% 100%,100% 100%; transform:translate3d(var(--pointer-x),var(--pointer-y),0); }
+.star-field-far { inset:0; height:100%; opacity:.14; background-image:radial-gradient(2px 2px at 18% 25%,#e7ffd9 98%,transparent),radial-gradient(1px 1px at 83% 33%,#d9ffd0 98%,transparent),radial-gradient(2px 2px at 54% 72%,#e7ffd9 98%,transparent),radial-gradient(1px 1px at 34% 88%,#d9ffd0 98%,transparent); background-size:420px 360px; animation:far-stars-drift 85s linear infinite; transform:translate3d(var(--pointer-x),var(--pointer-y),0); }
+@keyframes far-stars-drift { from{background-position:0 0}to{background-position:420px 360px} }
+.ambient-one { transform:translate3d(var(--pointer-x),var(--pointer-y),0); }
+.ambient-two { transform:translate3d(var(--pointer-x),var(--pointer-y),0); }
+.game-card { width:100%; padding:0; text-align:left; color:inherit; font:inherit; cursor:pointer; transform-style:preserve-3d; perspective:900px; }
+.game-card:hover { animation:none; transform:translateY(-8px) rotateX(2deg) rotateY(-2deg); box-shadow:0 18px 38px #a5f45c20; }
+.game-art { isolation:isolate; }
+.game-art::after { content:""; position:absolute; inset:0; background:linear-gradient(145deg,#ffffff18,transparent 40%,#02070475); opacity:.65; transition:opacity .3s ease; pointer-events:none; }
+.game-card:hover .game-art::after { opacity:.25; }
+.game-art img { transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .4s ease; }
+.game-card:hover .game-art img { transform:scale(1.09); filter:saturate(1.12); }
+.game-view-label { position:absolute; z-index:3; right:12px; bottom:12px; padding:7px 9px; border:1px solid #d8ffb75c; border-radius:20px; background:#071009b8; color:#d9ffb5; font-size:8px; font-weight:850; letter-spacing:1px; opacity:0; transform:translateY(7px); transition:opacity .25s,transform .25s; }
+.game-card:hover .game-view-label,.game-card:focus-visible .game-view-label { opacity:1; transform:translateY(0); }
+.game-card:focus-visible { outline:2px solid #caff92; outline-offset:4px; }
+.game-modal { width:min(100%,430px); position:relative; padding:28px; border:1px solid #50634f; border-radius:23px; background:linear-gradient(145deg,#17241a,#0d1510); box-shadow:0 18px 55px #000b; text-align:center; }
+.game-modal-art { width:112px; height:112px; object-fit:cover; border-radius:22px; margin:0 auto 20px; border:1px solid #a5f45c75; box-shadow:0 0 28px #a5f45c20; }
+.game-modal h2 { margin-top:8px; font-size:27px; }
+.game-modal-genre { margin-top:7px; color:#a5f45c; font-size:11px; }
+.game-modal-description { margin-top:15px; color:#b0bdb2; line-height:1.7; font-size:13px; }
+.music-player { position:fixed; z-index:30; left:50%; bottom:16px; transform:translateX(-50%); width:min(680px,calc(100% - 28px)); padding:12px 15px 10px; border:1px solid #52644f99; border-radius:18px; background:linear-gradient(120deg,#111b15f2,#0b120ff2); box-shadow:0 12px 45px #0009,0 0 28px #a5f45c0c; backdrop-filter:blur(16px); }
+.music-player-main { display:flex; align-items:center; gap:11px; min-width:0; }
+.music-cover { width:38px; height:38px; flex:0 0 38px; display:grid; place-items:center; border:1px solid #a5f45c55; border-radius:11px; color:#baff83; background:radial-gradient(circle at 30% 20%,#a5f45c30,#142017); }
+.music-track-info { display:flex; flex:1; min-width:0; flex-direction:column; gap:4px; }
+.music-track-info strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:11px; color:#edf5e9; }
+.music-track-info span { color:#839287; font-size:8px; letter-spacing:1px; }
+.music-controls { display:flex; align-items:center; gap:6px; }
+.music-controls button,.music-upload { display:flex; align-items:center; justify-content:center; border:1px solid transparent; border-radius:50%; background:transparent; color:#b9c8b8; cursor:pointer; transition:color .2s,background .2s,border-color .2s; }
+.music-controls button { width:30px; height:30px; }
+.music-controls button:hover:not(:disabled),.music-upload:hover { color:#caff92; background:#a5f45c12; border-color:#a5f45c40; }
+.music-controls button:disabled { opacity:.35; cursor:not-allowed; }
+.music-controls .music-play { width:34px; height:34px; color:#0b1209; background:#a5f45c; }
+.music-controls .music-play:hover { color:#0b1209; background:#c3ff8a; }
+.music-upload { gap:6px; border-radius:20px; padding:8px 10px; border-color:#3c4d3d; font-size:8px; font-weight:850; letter-spacing:.8px; white-space:nowrap; }
+.music-file-input { display:none; }
+.music-player-bottom { display:flex; align-items:center; gap:9px; margin-top:8px; color:#839287; font-size:9px; font-variant-numeric:tabular-nums; }
+.music-player-bottom svg { flex:0 0 auto; color:#a5f45c; }
+.music-player input[type="range"] { accent-color:#a5f45c; cursor:pointer; min-width:0; }
+.music-progress { flex:1; height:3px; }
+.music-volume { width:62px; height:3px; }
+.music-player audio { display:none; }
+@media(max-width:520px) {
+  .music-player { bottom:9px; padding:10px 10px 8px; border-radius:15px; }
+  .music-player-main { gap:8px; }
+  .music-cover { width:33px; height:33px; flex-basis:33px; }
+  .music-controls { gap:1px; }
+  .music-controls button { width:26px; height:28px; }
+  .music-controls .music-play { width:31px; height:31px; }
+  .music-upload { padding:7px; }
+  .music-upload span { display:none; }
+  .music-volume { width:42px; }
+  .music-player-bottom { gap:6px; }
+}
+@media(hover:none) {
+  .game-view-label { opacity:1; transform:none; }
+  .game-card:hover { transform:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .star-field,.star-field-far,.ambient-one,.ambient-two { animation:none!important; transform:none!important; }
+  .space-depth { transition:none!important; }
+  .game-card,.game-art img,.game-view-label { transition:none!important; }
+}
