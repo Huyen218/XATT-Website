@@ -522,3 +522,57 @@
 @media (prefers-reduced-motion: reduce) {
   .intro-copy .hero-greeting .wave { animation: none !important; }
 }
+
+/* XATT identity + cinematic opening sequence */
+.intro-piece { animation-fill-mode: both; }
+.intro-top { animation: intro-from-top 1.05s cubic-bezier(.18,.78,.2,1) .08s both; }
+.intro-avatar { animation: intro-avatar-arrive 1.35s cubic-bezier(.16,.82,.22,1) .12s both; }
+.intro-title { animation: intro-title-arrive 1.1s cubic-bezier(.16,.82,.22,1) .38s both; }
+.intro-socials { animation: intro-social-arrive 1.25s cubic-bezier(.16,.82,.22,1) .58s both; }
+.intro-scroll { animation: intro-rise 1s cubic-bezier(.16,.82,.22,1) .88s both; }
+.intro-games { animation: intro-games-arrive 1.2s cubic-bezier(.16,.82,.22,1) .72s both; }
+.intro-footer { animation: intro-rise 1.1s cubic-bezier(.16,.82,.22,1) 1s both; }
+.intro-player { animation: intro-player-arrive 1.2s cubic-bezier(.16,.82,.22,1) .95s both; }
+@keyframes intro-from-top { from { opacity:0; transform:translate3d(0,-75px,0) rotate(-2deg); filter:blur(9px); } to { opacity:1; transform:translate3d(0,0,0) rotate(0); filter:blur(0); } }
+@keyframes intro-avatar-arrive { 0% { opacity:0; transform:translate3d(-95px,80px,0) rotate(-16deg) scale(.62); filter:blur(13px); } 68% { opacity:1; transform:translate3d(8px,-5px,0) rotate(2deg) scale(1.035); filter:blur(0); } 100% { transform:translate3d(0,0,0) rotate(0) scale(1); } }
+@keyframes intro-title-arrive { from { opacity:0; transform:translate3d(90px,45px,0) rotate(5deg) scale(.88); filter:blur(10px); } 75% { opacity:1; transform:translate3d(-4px,-3px,0) rotate(-1deg) scale(1.02); filter:blur(0); } to { transform:none; } }
+@keyframes intro-social-arrive { from { opacity:0; transform:translate3d(-65px,65px,0) rotate(-3deg); filter:blur(10px); } 75% { opacity:1; transform:translate3d(4px,-3px,0) rotate(.5deg); filter:blur(0); } to { transform:none; } }
+@keyframes intro-rise { from { opacity:0; transform:translate3d(0,70px,0) scale(.94); filter:blur(8px); } 75% { opacity:1; transform:translate3d(0,-3px,0) scale(1.01); filter:blur(0); } to { transform:none; } }
+@keyframes intro-games-arrive { from { opacity:0; transform:translate3d(100px,35px,0) rotate(1.8deg); filter:blur(10px); } 75% { opacity:1; transform:translate3d(-3px,-2px,0) rotate(-.3deg); filter:blur(0); } to { transform:none; } }
+@keyframes intro-player-arrive { from { opacity:0; transform:translate3d(0,100px,0) scale(.9); filter:blur(12px); } 72% { opacity:1; transform:translate3d(0,-4px,0) scale(1.015); filter:blur(0); } to { transform:none; } }
+
+/* Responsive finishing: comfortable touch targets and safe-area spacing */
+@media (max-width: 760px) {
+  .site-shell { overflow-x: clip; }
+  .topbar { padding-left: max(18px, env(safe-area-inset-left)); padding-right: max(18px, env(safe-area-inset-right)); }
+  .hero-section { padding-left: 18px; padding-right: 18px; }
+  .social-dock { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+  .social-card { min-width: 0; min-height: 76px; padding: 12px 6px; }
+  .social-name { font-size: 11px; }
+  .games-section { padding-left: 18px; padding-right: 18px; }
+  .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .game-card { min-width: 0; }
+  .game-art { height: clamp(112px, 29vw, 160px); }
+  .game-info { padding: 12px; }
+  .game-info h3 { font-size: clamp(13px, 3.5vw, 16px); }
+  .game-info p { font-size: 10px; }
+  .site-footer { padding-left: 18px; padding-right: 18px; }
+  .music-player { left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); width: auto; }
+  .music-track-info { min-width: 0; }
+  .music-track-info strong, .music-track-info span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (max-width: 420px) {
+  .social-dock { gap: 7px; }
+  .social-card { min-height: 70px; }
+  .social-icon svg { width: 18px; height: 18px; }
+  .social-name { font-size: 10px; }
+  .game-grid { gap: 9px; }
+  .game-art { height: 116px; }
+  .music-player { padding: 10px; }
+  .music-curator { display: none; }
+  .music-player-bottom { gap: 6px; }
+  .music-volume { max-width: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-piece { animation: none !important; opacity: 1 !important; filter: none !important; transform: none !important; }
+}

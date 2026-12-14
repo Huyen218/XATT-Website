@@ -135,13 +135,13 @@ function App() {
       <div className="star-field" aria-hidden="true" />
       <div className="star-field star-field-far" aria-hidden="true" />
 
-      <header className="topbar">
+      <header className="topbar intro-piece intro-top">
         <a href="#home" className="wordmark">xatt<span>.</span></a>
         <span className="topbar-note"><i /> PERSONAL SPACE</span>
       </header>
 
       <section className="hero-section">
-        <div className="avatar-stage" aria-label="XATT avatar">
+        <div className="avatar-stage intro-piece intro-avatar" aria-label="XATT avatar">
           <div className="orbit orbit-a" aria-hidden="true" />
           <div className="orbit orbit-b" aria-hidden="true" />
           <span className="orbit-dot" aria-hidden="true" />
@@ -150,11 +150,11 @@ function App() {
           <span className="orbit-label orbit-label-right">EST. 2005</span>
         </div>
 
-        <div className="intro-copy">
+        <div className="intro-copy intro-piece intro-title">
           <h1 className="hero-greeting">Hey, I'm <span>XATT</span><span className="wave">✦</span></h1>
         </div>
 
-        <div className="social-dock-wrap">
+        <div className="social-dock-wrap intro-piece intro-socials">
           <div className="social-dock-heading"><span /> FIND ME IN THE UNIVERSE <span /></div>
           <nav className="social-dock" aria-label="Social media links">
             {socials.map(({ label, href, icon: Icon, type, detail }) => (
@@ -170,10 +170,10 @@ function App() {
           </nav>
           <p className="discord-status">{copied ? "Đã sao chép Discord: xatt_218" : "Chạm để kết nối · Discord: xatt_218"}</p>
         </div>
-        <a className="scroll-cue" href="#games"><span /> SCROLL TO EXPLORE</a>
+        <a className="scroll-cue intro-piece intro-scroll" href="#games"><span /> SCROLL TO EXPLORE</a>
       </section>
 
-      <section className="games-section" id="games">
+      <section className="games-section intro-piece intro-games" id="games">
         <div className="section-title">
           <div>
             <span className="section-kicker">TRANSMISSION / 002</span>
@@ -197,14 +197,14 @@ function App() {
         </div>
       </section>
 
-      <footer className="site-footer">
+      <footer className="site-footer intro-piece intro-footer">
         <div className="footer-star">✦</div>
         <span className="section-kicker">END OF TRANSMISSION</span>
         <h2>See you out there<span>.</span></h2>
         <p>Made with <span>♡</span> by XATT</p>
       </footer>
 
-      <section className="music-player" aria-label="Music player">
+      <section className="music-player intro-piece intro-player" aria-label="Music player">
         <div className="music-player-main">
           <div className="music-cover"><Music size={20} /></div>
           <div className="music-track-info">
