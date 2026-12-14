@@ -194,6 +194,14 @@ function App() {
         <a className="scroll-cue intro-piece intro-scroll" href="#games"><span /> SCROLL TO EXPLORE</a>
       </section>
 
+      <div className="galaxy-bridge" aria-hidden="true">
+        <div className="galaxy-bridge-core" />
+        <div className="galaxy-bridge-ring galaxy-bridge-ring-one" />
+        <div className="galaxy-bridge-ring galaxy-bridge-ring-two" />
+        <div className="galaxy-bridge-streaks" />
+        <span className="galaxy-bridge-caption">ENTERING ANOTHER WORLD</span>
+      </div>
+
       <section className="games-section intro-piece intro-games" id="games">
         <div className="section-title scroll-reveal">
           <div>

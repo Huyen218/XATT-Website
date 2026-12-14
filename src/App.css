@@ -608,3 +608,114 @@
     transition: none !important; will-change: auto;
   }
 }
+
+
+/* Cinematic galaxy passage between the hero and game collection. */
+.galaxy-bridge {
+  position: relative;
+  isolation: isolate;
+  height: clamp(170px, 25vw, 300px);
+  margin: -22px auto -12px;
+  width: min(100%, 1120px);
+  overflow: hidden;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 78%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 78%, transparent 100%);
+}
+.galaxy-bridge::before,
+.galaxy-bridge::after {
+  content: "";
+  position: absolute;
+  inset: -45% -20%;
+  z-index: -1;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, transparent 0deg 5.2deg, rgba(111, 177, 255, .22) 5.35deg 5.55deg, transparent 5.8deg 12deg);
+  opacity: .42;
+  transform: perspective(440px) rotateX(66deg) scale(1.2);
+  animation: galaxy-warp 7s linear infinite;
+}
+.galaxy-bridge::after {
+  background: repeating-conic-gradient(from 8deg at 50% 50%, transparent 0deg 8deg, rgba(177, 119, 255, .2) 8.15deg 8.35deg, transparent 8.7deg 15deg);
+  opacity: .3;
+  animation-duration: 10s;
+  animation-direction: reverse;
+}
+.galaxy-bridge-core {
+  position: absolute;
+  width: min(38vw, 330px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196, 220, 255, .2) 0%, rgba(112, 145, 255, .12) 18%, rgba(124, 76, 211, .1) 38%, transparent 70%);
+  filter: blur(10px);
+  animation: galaxy-core-pulse 4.8s ease-in-out infinite;
+}
+.galaxy-bridge-ring {
+  position: absolute;
+  width: min(52vw, 460px);
+  height: 38%;
+  border: 1px solid rgba(148, 183, 255, .25);
+  border-radius: 50%;
+  box-shadow: 0 0 22px rgba(105, 140, 255, .14), inset 0 0 18px rgba(143, 103, 255, .1);
+  transform: rotate(-12deg) scaleY(.65);
+}
+.galaxy-bridge-ring-one { animation: galaxy-ring 9s linear infinite; }
+.galaxy-bridge-ring-two {
+  width: min(40vw, 350px);
+  height: 30%;
+  border-color: rgba(191, 151, 255, .22);
+  transform: rotate(18deg) scaleY(.7);
+  animation: galaxy-ring 13s linear infinite reverse;
+}
+.galaxy-bridge-streaks {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 12% 38%, rgba(255,255,255,.9) 50%, transparent 100%),
+    radial-gradient(2px 2px at 25% 62%, rgba(155,195,255,.9) 50%, transparent 100%),
+    radial-gradient(1px 1px at 42% 24%, rgba(255,255,255,.8) 50%, transparent 100%),
+    radial-gradient(1px 1px at 68% 70%, rgba(198,174,255,.9) 50%, transparent 100%),
+    radial-gradient(2px 2px at 84% 35%, rgba(255,255,255,.8) 50%, transparent 100%);
+  animation: galaxy-stars-drift 5s ease-in-out infinite alternate;
+}
+.galaxy-bridge-caption {
+  position: absolute;
+  bottom: 17%;
+  color: rgba(194, 207, 239, .58);
+  font-size: 9px;
+  letter-spacing: .32em;
+  text-align: center;
+  text-shadow: 0 0 14px rgba(137, 164, 255, .55);
+  animation: galaxy-caption 3.5s ease-in-out infinite;
+}
+@keyframes galaxy-warp {
+  from { transform: perspective(440px) rotateX(66deg) scale(1.2) rotate(0deg); }
+  to { transform: perspective(440px) rotateX(66deg) scale(1.2) rotate(360deg); }
+}
+@keyframes galaxy-core-pulse {
+  0%, 100% { opacity: .58; transform: scale(.82); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+@keyframes galaxy-ring {
+  from { rotate: 0deg; scale: .92; }
+  50% { scale: 1.08; }
+  to { rotate: 360deg; scale: .92; }
+}
+@keyframes galaxy-stars-drift {
+  from { transform: translate3d(-10px, 5px, 0) scale(.96); opacity: .55; }
+  to { transform: translate3d(12px, -7px, 0) scale(1.04); opacity: 1; }
+}
+@keyframes galaxy-caption {
+  0%, 100% { opacity: .42; letter-spacing: .26em; }
+  50% { opacity: .9; letter-spacing: .36em; }
+}
+@media (max-width: 760px) {
+  .galaxy-bridge { height: 155px; margin-top: -8px; margin-bottom: -5px; }
+  .galaxy-bridge-ring { width: 76vw; }
+  .galaxy-bridge-ring-two { width: 60vw; }
+  .galaxy-bridge-caption { font-size: 8px; bottom: 13%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .galaxy-bridge::before, .galaxy-bridge::after, .galaxy-bridge-core,
+  .galaxy-bridge-ring, .galaxy-bridge-streaks, .galaxy-bridge-caption { animation: none !important; }
+}
