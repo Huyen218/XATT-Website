@@ -130,3 +130,145 @@
   .star-field::after, .intro-copy h1 > span:first-child { animation: none !important; }
   .game-art img { transition: none !important; }
 }
+
+
+/* === XATT living universe: layered motion across the whole page === */
+@keyframes space-pan {
+  0% { background-position: 0 0, 0 0, 0 0; }
+  50% { background-position: 36px 22px, -24px 30px, 18px -26px; }
+  100% { background-position: 0 0, 0 0, 0 0; }
+}
+@keyframes nebula-drift-one {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(34px, 42px, 0) scale(1.08); }
+}
+@keyframes nebula-drift-two {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-38px, -30px, 0) scale(1.1); }
+}
+@keyframes avatar-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -9px, 0); }
+}
+@keyframes avatar-glow {
+  0%, 100% { box-shadow: 0 0 0 8px #a5f45c0b, 0 0 22px #a5f45c20; }
+  50% { box-shadow: 0 0 0 12px #a5f45c12, 0 0 38px #a5f45c45; }
+}
+@keyframes orbit-dot-travel {
+  0% { transform: rotate(0deg) translateX(0); }
+  100% { transform: rotate(360deg) translateX(0); }
+}
+@keyframes gentle-hover {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -5px, 0); }
+}
+@keyframes line-scan {
+  0% { transform: translateX(-130%); opacity: 0; }
+  15% { opacity: .7; }
+  70%, 100% { transform: translateX(150%); opacity: 0; }
+}
+@keyframes footer-twinkle {
+  0%, 100% { opacity: .55; transform: rotate(0deg) scale(.9); }
+  50% { opacity: 1; transform: rotate(22deg) scale(1.18); }
+}
+@keyframes title-glow {
+  0%, 100% { text-shadow: 0 0 0 transparent; }
+  50% { text-shadow: 0 0 22px #a5f45c30; }
+}
+
+/* Moving star layers and drifting nebulae create depth without a canvas. */
+.star-field {
+  background-size: 100% 100%, 100% 100%, 100% 100%;
+  animation: space-pan 34s ease-in-out infinite;
+}
+.ambient-one { animation: nebula-drift-one 22s ease-in-out infinite; }
+.ambient-two { animation: nebula-drift-two 27s ease-in-out infinite; }
+
+/* Avatar floats independently while the orbital rings keep rotating. */
+.avatar-ring { animation: avatar-float 5.2s ease-in-out infinite, avatar-glow 6s ease-in-out infinite; }
+.avatar-ring img { display: block; }
+.orbit-dot { transform-origin: center; }
+.orbit-label { animation: gentle-hover 6s ease-in-out infinite; }
+.orbit-label-right { animation-delay: -2.5s; }
+
+/* Every content area gets a restrained entrance and ambient movement. */
+.topbar { animation: hero-rise .7s ease-out both; }
+.availability { animation: gentle-hover 5s ease-in-out infinite; }
+.intro-copy h2 { animation: gentle-hover 6s ease-in-out infinite; }
+.intro-copy > p { animation: hero-rise .8s .18s both; }
+.social-card { position: relative; overflow: hidden; }
+.social-card::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, #d7ffb52b, transparent);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+.social-card:hover::after { animation: line-scan .8s ease-out; }
+.discord-status { animation: soft-pulse 5s ease-in-out infinite; }
+.scroll-cue { animation: gentle-hover 2.8s ease-in-out infinite; }
+
+.games-section { animation: hero-rise .9s .1s both; }
+.section-title h2 { animation: title-glow 7s ease-in-out infinite; }
+.playing-state i { animation: soft-pulse 2s ease-in-out infinite; }
+.game-card { animation: gentle-hover 7s ease-in-out infinite; }
+.game-card:nth-child(2) { animation-delay: -1.4s; }
+.game-card:nth-child(3) { animation-delay: -2.8s; }
+.game-card:nth-child(4) { animation-delay: -4.2s; }
+.game-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid #baff8320;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.game-card:hover::after { opacity: 1; }
+.game-art img { will-change: transform; }
+.game-arrow { transition: transform .25s ease, background .25s ease; }
+.game-card:hover .game-arrow { transform: rotate(45deg); background: #a5f45c18; }
+
+.site-footer { animation: hero-rise 1s .2s both; }
+.footer-star { display: inline-block; animation: footer-twinkle 4s ease-in-out infinite; }
+.site-footer h2 { animation: gentle-hover 6.5s ease-in-out infinite; }
+.about-modal { animation: hero-rise .3s ease-out both; }
+
+/* Stronger devices get slightly quicker motion; medium devices stay gentle. */
+.motion-full .star-field { animation-duration: 22s; }
+.motion-full .ambient-one { animation-duration: 16s; }
+.motion-full .ambient-two { animation-duration: 19s; }
+.motion-full .avatar-ring { animation-duration: 4s, 4.5s; }
+.motion-full .game-card { animation-duration: 5.5s; }
+.motion-balanced .star-field { animation-duration: 38s; }
+.motion-balanced .ambient-one { animation-duration: 30s; }
+.motion-balanced .ambient-two { animation-duration: 34s; }
+.motion-balanced .avatar-ring { animation-duration: 6.5s, 8s; }
+.motion-balanced .game-card { animation-duration: 9s; }
+
+/* Lite still has subtle motion, but fewer simultaneous effects and slower cycles. */
+.motion-lite .star-field { animation: space-pan 70s ease-in-out infinite; }
+.motion-lite .ambient { animation: none; }
+.motion-lite .avatar-ring { animation: avatar-float 9s ease-in-out infinite; box-shadow: 0 0 0 7px #a5f45c0b; }
+.motion-lite .orbit-label, .motion-lite .availability,
+.motion-lite .intro-copy h2, .motion-lite .discord-status,
+.motion-lite .game-card, .motion-lite .site-footer h2 {
+  animation: none;
+}
+.motion-lite .social-card, .motion-lite .game-card { transition: border-color .2s ease; }
+.motion-lite .social-card::after, .motion-lite .game-card::after { display: none; }
+
+/* Reduced-motion is an explicit accessibility preference: honor it fully. */
+@media (prefers-reduced-motion: reduce) {
+  .star-field, .ambient, .avatar-ring, .orbit-label, .topbar,
+  .availability, .intro-copy h2, .intro-copy > p, .social-card,
+  .discord-status, .scroll-cue, .games-section, .section-title h2,
+  .playing-state i, .game-card, .site-footer, .footer-star,
+  .site-footer h2, .about-modal {
+    animation: none !important;
+  }
+  .social-card::after, .game-card::after { display: none !important; }
+}
