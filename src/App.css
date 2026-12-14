@@ -546,7 +546,7 @@
   .site-shell { overflow-x: clip; }
   .topbar { padding-left: max(18px, env(safe-area-inset-left)); padding-right: max(18px, env(safe-area-inset-right)); }
   .hero-section { padding-left: 18px; padding-right: 18px; }
-  .social-dock { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+  .social-dock { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
   .social-card { min-width: 0; min-height: 76px; padding: 12px 6px; }
   .social-name { font-size: 11px; }
   .games-section { padding-left: 18px; padding-right: 18px; }
@@ -562,7 +562,7 @@
   .music-track-info strong, .music-track-info span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 @media (max-width: 420px) {
-  .social-dock { gap: 7px; }
+  .social-dock { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
   .social-card { min-height: 70px; }
   .social-icon svg { width: 18px; height: 18px; }
   .social-name { font-size: 10px; }
@@ -718,4 +718,23 @@
 @media (prefers-reduced-motion: reduce) {
   .galaxy-bridge::before, .galaxy-bridge::after, .galaxy-bridge-core,
   .galaxy-bridge-ring, .galaxy-bridge-streaks, .galaxy-bridge-caption { animation: none !important; }
+}
+
+
+/* Mobile performance: keep the cosmic atmosphere, reduce simultaneous GPU work. */
+@media (max-width: 760px) {
+  .star-field { animation-duration: 85s, 12s !important; }
+  .star-field-far { animation-duration: 120s, 16s !important; }
+  .ambient-one, .ambient-two { animation-duration: 48s !important; opacity: .45; }
+  .galaxy-bridge::before, .galaxy-bridge::after { animation-duration: 24s !important; opacity: .2; }
+  .galaxy-bridge-core { filter: blur(5px); animation-duration: 9s !important; }
+  .galaxy-bridge-ring-one { animation-duration: 22s !important; }
+  .galaxy-bridge-ring-two { animation-duration: 28s !important; }
+  .galaxy-bridge-streaks { animation-duration: 12s !important; }
+  .galaxy-bridge-caption { animation-duration: 7s !important; }
+}
+@media (max-width: 420px) {
+  .galaxy-bridge { height: 125px; }
+  .galaxy-bridge::before, .galaxy-bridge::after { opacity: .14; }
+  .galaxy-bridge-ring { box-shadow: 0 0 10px rgba(105, 140, 255, .1); }
 }
