@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import {
-  X, Code2, Mail, Check, Gamepad2, Music2, MessageCircle,
-  Camera, Video, UsersRound, Sparkles, ArrowDownRight,
+  X, Code2, Mail, Check, Music2, MessageCircle,
+  Camera, Video, UsersRound, Sparkles,
 } from "lucide-react";
 import avatar from "./assets/xatt-avatar.png";
 import "./App.css";
@@ -93,10 +93,6 @@ function App() {
           <h1>Hey, I'm <span>XATT</span><span className="wave">✦</span></h1>
           <h2>Developer <i>•</i> Creator <i>•</i> Explorer</h2>
           <p>Chào mừng đến với góc không gian của mình.<br className="desktop-break" /> Một chút công nghệ, sáng tạo và những điều mình yêu thích.</p>
-          <div className="hero-actions">
-            <button className="pill-button primary" onClick={() => setAboutOpen(true)}><Sparkles size={17} /> About me</button>
-            <a className="pill-button outline" href="#games"><Gamepad2 size={17} /> Explore games <ArrowDownRight size={15} /></a>
-          </div>
         </div>
 
         <div className="social-dock-wrap">

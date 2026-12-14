@@ -40,3 +40,93 @@
 /* Touch devices avoid hover-only movement; tap feedback remains immediate. */
 @media(hover:none){.pill-button:hover,.social-card:hover,.game-card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.motion-balanced *, .motion-full *, .motion-lite *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Space polish: richer motion without heavy blur, canvas or JavaScript loops. */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neon-sweep {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes shooting-star {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-28deg) scaleX(.2); }
+  8% { opacity: .8; }
+  30% { opacity: 0; transform: translate3d(-170px, 110px, 0) rotate(-28deg) scaleX(1); }
+  100% { opacity: 0; transform: translate3d(-170px, 110px, 0) rotate(-28deg) scaleX(1); }
+}
+@keyframes ring-glint {
+  0%, 100% { opacity: .15; transform: rotate(0deg); }
+  50% { opacity: .75; transform: rotate(180deg); }
+}
+@keyframes card-arrive {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.intro-copy { animation: hero-rise .75s cubic-bezier(.2,.7,.2,1) both; }
+.intro-copy h1 > span:first-child {
+  background: linear-gradient(100deg, #a5f45c 10%, #e3ffb9 42%, #a5f45c 70%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.social-dock-heading { animation: hero-rise .7s .12s both; }
+.social-card { animation: card-arrive .55s both; }
+.social-card:nth-child(1) { animation-delay: .08s; }
+.social-card:nth-child(2) { animation-delay: .13s; }
+.social-card:nth-child(3) { animation-delay: .18s; }
+.social-card:nth-child(4) { animation-delay: .23s; }
+.social-card:nth-child(5) { animation-delay: .28s; }
+.social-card:nth-child(6) { animation-delay: .33s; }
+.social-card:nth-child(7) { animation-delay: .38s; }
+.social-card:nth-child(8) { animation-delay: .43s; }
+.social-card:nth-child(9) { animation-delay: .48s; }
+
+.avatar-ring { position: relative; }
+.avatar-ring::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 1px solid #c9ff8b80;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: ring-glint 7s ease-in-out infinite;
+}
+.star-field::after {
+  content: "";
+  position: absolute;
+  top: 16%;
+  right: 8%;
+  width: 105px;
+  height: 1px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, #e7ffd0, transparent);
+  box-shadow: 0 0 8px #a5f45c88;
+  animation: shooting-star 9s 2s ease-out infinite;
+}
+.motion-full .intro-copy h1 > span:first-child { animation: neon-sweep 5s ease-in-out infinite; }
+.motion-full .avatar-ring::after { animation-duration: 4.5s; }
+.motion-full .game-card:hover .game-art img { transform: scale(1.045); }
+.game-art img { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.game-card { box-shadow: 0 8px 24px #00000018; }
+.game-card:hover { box-shadow: 0 12px 30px #a5f45c16; }
+.social-card:focus-visible, .pill-button:focus-visible, .modal-close:focus-visible {
+  outline: 2px solid #caff92;
+  outline-offset: 4px;
+}
+
+.motion-lite .intro-copy,
+.motion-lite .social-dock-heading,
+.motion-lite .social-card,
+.motion-lite .avatar-ring::after,
+.motion-lite .star-field::after { animation: none !important; }
+.motion-lite .game-art img { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .intro-copy, .social-dock-heading, .social-card, .avatar-ring::after,
+  .star-field::after, .intro-copy h1 > span:first-child { animation: none !important; }
+  .game-art img { transition: none !important; }
+}
