@@ -338,3 +338,122 @@
   .space-depth { transition:none!important; }
   .game-card,.game-art img,.game-view-label { transition:none!important; }
 }
+
+/* === XATT cosmic palette: ambient starfield, no pointer interaction === */
+.site-shell {
+  background:
+    radial-gradient(ellipse at 50% 8%, rgba(91, 91, 190, .22), transparent 42%),
+    radial-gradient(ellipse at 12% 48%, rgba(35, 103, 158, .16), transparent 38%),
+    radial-gradient(ellipse at 88% 76%, rgba(107, 65, 155, .15), transparent 36%),
+    linear-gradient(180deg, #070b19 0%, #090d20 48%, #080b18 100%);
+}
+.site-shell::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .48;
+  background: radial-gradient(ellipse at 50% 42%, transparent 25%, #030612 100%);
+}
+.space-depth {
+  background:
+    radial-gradient(ellipse at 20% 18%, rgba(68, 117, 208, .18), transparent 34%),
+    radial-gradient(ellipse at 82% 34%, rgba(133, 84, 190, .16), transparent 32%),
+    radial-gradient(ellipse at 52% 82%, rgba(33, 125, 154, .12), transparent 38%);
+  transition: none;
+}
+.ambient-one { background: #536bd1; opacity: .17; }
+.ambient-two { background: #8555b7; opacity: .16; }
+.star-field {
+  opacity: .62;
+  background-image:
+    radial-gradient(1px 1px at 7% 13%, #e7f4ff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 19% 39%, #c8e6ff 98%, transparent),
+    radial-gradient(1px 1px at 31% 17%, #ffffff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 46% 58%, #d9dcff 98%, transparent),
+    radial-gradient(1px 1px at 61% 26%, #e8f5ff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 74% 66%, #d5e5ff 98%, transparent),
+    radial-gradient(1px 1px at 88% 21%, #ffffff 98%, transparent),
+    radial-gradient(1px 1px at 94% 79%, #d5e8ff 98%, transparent);
+  background-size: 100% 720px;
+  transform: none !important;
+  animation: cosmic-stars-drift 52s linear infinite, cosmic-stars-twinkle 7s ease-in-out infinite alternate;
+}
+.star-field-far {
+  opacity: .34;
+  background-image:
+    radial-gradient(2px 2px at 13% 29%, #c4d8ff 98%, transparent),
+    radial-gradient(2px 2px at 39% 74%, #e4dcff 98%, transparent),
+    radial-gradient(2px 2px at 67% 12%, #d4eaff 98%, transparent),
+    radial-gradient(2px 2px at 91% 53%, #d6dfff 98%, transparent);
+  background-size: 540px 470px;
+  transform: none !important;
+  animation: far-stars-drift 95s linear infinite, cosmic-stars-twinkle 9s ease-in-out infinite alternate-reverse;
+}
+@keyframes cosmic-stars-drift {
+  from { background-position: 0 0; }
+  to { background-position: 0 720px; }
+}
+@keyframes cosmic-stars-twinkle {
+  0% { opacity: .35; filter: brightness(.8); }
+  50% { opacity: .72; filter: brightness(1.35); }
+  100% { opacity: .48; filter: brightness(1); }
+}
+@keyframes cosmic-shooting-star {
+  0%, 76% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-32deg) scaleX(.1); }
+  78% { opacity: .95; }
+  88% { opacity: 0; transform: translate3d(-230px, 150px, 0) rotate(-32deg) scaleX(1); }
+  100% { opacity: 0; transform: translate3d(-230px, 150px, 0) rotate(-32deg) scaleX(1); }
+}
+.star-field::after {
+  top: 19%; right: 13%; width: 150px; height: 2px;
+  background: linear-gradient(90deg, transparent, #d9eaff, #ffffff, transparent);
+  box-shadow: 0 0 12px #9fc8ff, 0 0 26px #8a9dff88;
+  animation: cosmic-shooting-star 13s 1s ease-in infinite;
+}
+.star-field-far::after {
+  content: ""; position: absolute; top: 62%; left: 72%; width: 90px; height: 1px;
+  background: linear-gradient(90deg, transparent, #e7d9ff, transparent);
+  box-shadow: 0 0 10px #b9a0ff;
+  animation: cosmic-shooting-star 18s 7s ease-in infinite;
+}
+.wordmark span, .intro-copy h1 > span:first-child, .section-title h2 span,
+.site-footer h2 span { color: #9db8ff; }
+.intro-copy h1 > span:first-child {
+  background: linear-gradient(100deg, #a9c7ff 5%, #e4d5ff 45%, #8fe4ee 85%);
+  background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.availability > span, .topbar-note i, .playing-state i { background: #8ce0df; box-shadow: 0 0 12px #8ce0df88; }
+.orbit { border-color: #9bbaff35; }
+.orbit-dot { background: #a9c9ff; box-shadow: 0 0 12px #9abaff; }
+.avatar-ring { box-shadow: 0 0 0 8px #9bbaff0d, 0 0 30px #728de733; }
+.avatar-ring::after { border-color: #b7caff80; }
+.social-card { border-color: #8998c52b; background: linear-gradient(145deg, #151d35d9, #0b1124e8); }
+.social-card:hover { border-color: #a9c5ff88; box-shadow: 0 12px 30px #617edb20; }
+.game-card { background: linear-gradient(145deg, #17213b, #0c1328); border-color: #7d91c52e; }
+.game-card:hover { box-shadow: 0 18px 38px #708ce52b; }
+.game-card::after { border-color: #a8c4ff35; }
+.music-player {
+  border-color: #8198d65c;
+  background: linear-gradient(120deg, #111a32f5, #0a1023f5);
+  box-shadow: 0 12px 45px #000b, 0 0 28px #829cff18;
+}
+.music-cover { border-color: #9db8ff70; color: #c9d8ff; background: radial-gradient(circle at 30% 20%, #a9c7ff35, #172344); }
+.music-controls .music-play { background: #a9c7ff; color: #0a1020; }
+.music-controls .music-play:hover { background: #d2ddff; color: #0a1020; }
+.music-player input[type="range"] { accent-color: #a9c7ff; }
+.music-player-bottom svg { color: #a9c7ff; }
+.music-curator { display:flex; align-items:center; gap:6px; color:#aebfe9; font-size:8px; font-weight:850; letter-spacing:.8px; white-space:nowrap; }
+.music-curator svg { color:#b5caff; }
+.music-empty { margin: 7px 0 0 49px; color:#8290b1; font-size:9px; }
+.game-modal, .about-modal { border-color:#7184bd66; background:linear-gradient(145deg,#17213b,#0b1226); }
+.eyebrow { color:#a9c7ff; }
+.skill-chips span { border-color:#849bd04d; background:#9bbaff12; }
+@media (max-width: 520px) {
+  .music-curator span { display:none; }
+  .music-curator { padding:7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .star-field, .star-field-far, .star-field::after, .star-field-far::after { animation:none!important; }
+}

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   X, Code2, Mail, Check, Music2, MessageCircle, Camera, Video, UsersRound,
-  Play, Pause, SkipBack, SkipForward, Volume2, Upload, Music,
+  Play, Pause, SkipBack, SkipForward, Volume2, Music, ListMusic,
 } from "lucide-react";
 import avatar from "./assets/xatt-avatar.png";
 import "./App.css";
@@ -37,14 +37,14 @@ function App() {
   const [motionLevel, setMotionLevel] = useState("balanced");
   const [selectedGame, setSelectedGame] = useState(null);
   const [tracks, setTracks] = useState([]);
+  const [playlistLoading, setPlaylistLoading] = useState(true);
+  const [playlistError, setPlaylistError] = useState(false);
   const [trackIndex, setTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [volume, setVolume] = useState(0.7);
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const audioRef = useRef(null);
-  const fileInputRef = useRef(null);
-  const mainRef = useRef(null);
   const currentTrack = tracks[trackIndex];
 
   useEffect(() => {
@@ -70,6 +70,31 @@ function App() {
   }, []);
 
   useEffect(() => {
+    let active = true;
+    fetch(`${import.meta.env.BASE_URL}music/playlist.json`, { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error("Playlist not found");
+        return response.json();
+      })
+      .then((data) => {
+        if (!active) return;
+        const base = import.meta.env.BASE_URL;
+        const items = Array.isArray(data.tracks) ? data.tracks : [];
+        setTracks(items.filter((track) => track.src && track.title).map((track) => ({
+          ...track,
+          src: track.src.startsWith("http") || track.src.startsWith("/") ? track.src : `${base}${track.src.replace(/^\//, "")}`,
+        })));
+        setPlaylistLoading(false);
+      })
+      .catch(() => {
+        if (!active) return;
+        setPlaylistError(true);
+        setPlaylistLoading(false);
+      });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
     if (audioRef.current) audioRef.current.volume = volume;
   }, [volume, currentTrack]);
 
@@ -79,14 +104,6 @@ function App() {
     else audioRef.current.pause();
   }, [isPlaying, currentTrack]);
 
-  const handlePointerMove = (event) => {
-    if (!mainRef.current || window.matchMedia?.("(hover: none)").matches) return;
-    const rect = mainRef.current.getBoundingClientRect();
-    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-    const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-    mainRef.current.style.setProperty("--pointer-x", `${(x * 22).toFixed(1)}px`);
-    mainRef.current.style.setProperty("--pointer-y", `${(y * 16).toFixed(1)}px`);
-  };
 
   const copyDiscord = async () => {
     try {
@@ -98,17 +115,6 @@ function App() {
     }
   };
 
-  const addTracks = (event) => {
-    const files = Array.from(event.target.files || []).filter((file) => file.type.startsWith("audio/"));
-    if (!files.length) return;
-    const added = files.map((file) => ({ name: file.name.replace(/\.[^.]+$/, ""), url: URL.createObjectURL(file) }));
-    setTracks((previous) => [...previous, ...added]);
-    if (tracks.length === 0) {
-      setTrackIndex(0);
-      setIsPlaying(false);
-    }
-    event.target.value = "";
-  };
 
   const changeTrack = (step) => {
     if (!tracks.length) return;
@@ -118,15 +124,12 @@ function App() {
   };
 
   const togglePlayback = () => {
-    if (!tracks.length) {
-      fileInputRef.current?.click();
-      return;
-    }
+    if (!tracks.length) return;
     setIsPlaying((playing) => !playing);
   };
 
   return (
-    <main ref={mainRef} onPointerMove={handlePointerMove} className={`site-shell motion-${motionLevel}`} id="home" data-motion={motionLevel}>
+    <main className={`site-shell motion-${motionLevel}`} id="home" data-motion={motionLevel}>
       <div className="space-depth" aria-hidden="true" />
       <div className="ambient ambient-one" aria-hidden="true" />
       <div className="ambient ambient-two" aria-hidden="true" />
@@ -211,16 +214,15 @@ function App() {
         <div className="music-player-main">
           <div className="music-cover"><Music size={20} /></div>
           <div className="music-track-info">
-            <strong>{currentTrack?.name || "Your space, your soundtrack"}</strong>
-            <span>{currentTrack ? `LOCAL LIBRARY · ${trackIndex + 1}/${tracks.length}` : "Chọn nhạc từ thiết bị của bạn"}</span>
+            <strong>{currentTrack?.title || "XATT space soundtrack"}</strong>
+            <span>{currentTrack ? `${currentTrack.artist || "CURATED BY XATT"} · ${trackIndex + 1}/${tracks.length}` : playlistLoading ? "ĐANG TẢI PLAYLIST..." : playlistError ? "KHÔNG TẢI ĐƯỢC PLAYLIST" : "PLAYLIST ĐANG ĐƯỢC XATT CẬP NHẬT"}</span>
           </div>
           <div className="music-controls">
             <button type="button" onClick={() => changeTrack(-1)} disabled={!tracks.length} aria-label="Previous track"><SkipBack size={17} /></button>
             <button type="button" className="music-play" onClick={togglePlayback} aria-label={isPlaying ? "Pause" : "Play"}>{isPlaying ? <Pause size={17} /> : <Play size={17} />}</button>
             <button type="button" onClick={() => changeTrack(1)} disabled={!tracks.length} aria-label="Next track"><SkipForward size={17} /></button>
           </div>
-          <button type="button" className="music-upload" onClick={() => fileInputRef.current?.click()} aria-label="Add music"><Upload size={17} /><span>ADD MUSIC</span></button>
-          <input ref={fileInputRef} className="music-file-input" type="file" accept="audio/*" multiple onChange={addTracks} />
+          <span className="music-curator" title="Playlist được quản lý bởi XATT"><ListMusic size={16} /><span>XATT PLAYLIST</span></span>
         </div>
         <div className="music-player-bottom">
           <span>{formatTime(progress)}</span>
@@ -229,7 +231,8 @@ function App() {
           <Volume2 size={15} />
           <input className="music-volume" type="range" min="0" max="1" step="0.01" value={volume} onChange={(event) => setVolume(Number(event.target.value))} aria-label="Volume" />
         </div>
-        {currentTrack && <audio ref={audioRef} src={currentTrack.url} onTimeUpdate={(event) => setProgress(event.currentTarget.currentTime)} onLoadedMetadata={(event) => setDuration(event.currentTarget.duration || 0)} onEnded={() => changeTrack(1)} />}
+        {currentTrack && <audio ref={audioRef} src={currentTrack.src} preload="metadata" onTimeUpdate={(event) => setProgress(event.currentTarget.currentTime)} onLoadedMetadata={(event) => setDuration(event.currentTarget.duration || 0)} onEnded={() => changeTrack(1)} />}
+        {!tracks.length && !playlistLoading && !playlistError && <p className="music-empty">Playlist sẽ được XATT cập nhật sớm.</p>}
       </section>
 
       {selectedGame && (
