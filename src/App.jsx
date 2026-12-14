@@ -68,6 +68,27 @@ function App() {
     };
   }, []);
 
+  // Reveal content gently as each section enters the viewport while scrolling.
+  useEffect(() => {
+    const elements = document.querySelectorAll(".scroll-reveal");
+    if (!elements.length) return;
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      elements.forEach((element) => element.classList.add("is-visible"));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -36px 0px" });
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     let active = true;
     fetch(`${import.meta.env.BASE_URL}music/playlist.json`, { cache: "no-store" })
@@ -174,7 +195,7 @@ function App() {
       </section>
 
       <section className="games-section intro-piece intro-games" id="games">
-        <div className="section-title">
+        <div className="section-title scroll-reveal">
           <div>
             <span className="section-kicker">TRANSMISSION / 002</span>
             <h2>My game collection<span>.</span></h2>
@@ -184,7 +205,7 @@ function App() {
         </div>
         <div className="game-grid">
           {games.map((game) => (
-            <article key={game.name} className={`game-card ${game.tone}`}>
+            <article key={game.name} className={`game-card ${game.tone} scroll-reveal`}>
               <div className="game-art">
                 <img src={game.image} alt={`${game.name} game artwork`} loading="lazy" decoding="async" />
                 <span className="game-number">{game.number}</span>
@@ -198,10 +219,10 @@ function App() {
       </section>
 
       <footer className="site-footer intro-piece intro-footer">
-        <div className="footer-star">✦</div>
-        <span className="section-kicker">END OF TRANSMISSION</span>
-        <h2>See you out there<span>.</span></h2>
-        <p>Made with <span>♡</span> by XATT</p>
+        <div className="footer-star scroll-reveal">✦</div>
+        <span className="section-kicker scroll-reveal">END OF TRANSMISSION</span>
+        <h2 className="scroll-reveal">See you out there<span>.</span></h2>
+        <p className="scroll-reveal">Made with <span>♡</span> by XATT</p>
       </footer>
 
       <section className="music-player intro-piece intro-player" aria-label="Music player">
