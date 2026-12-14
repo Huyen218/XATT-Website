@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   X, Code2, Mail, Check, Gamepad2, Music2, MessageCircle,
   Camera, Video, UsersRound, Sparkles, ArrowDownRight,
@@ -27,6 +27,35 @@ const games = [
 function App() {
   const [aboutOpen, setAboutOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [motionLevel, setMotionLevel] = useState("balanced");
+
+  useEffect(() => {
+    const getMotionLevel = () => {
+      const nav = window.navigator;
+      const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      const saveData = nav.connection?.saveData === true;
+      const memory = typeof nav.deviceMemory === "number" ? nav.deviceMemory : null;
+      const cores = typeof nav.hardwareConcurrency === "number" ? nav.hardwareConcurrency : null;
+
+      if (reducedMotion || saveData || (memory !== null && memory <= 4) || (cores !== null && cores <= 4)) {
+        return "lite";
+      }
+      if (memory !== null && memory >= 8 && cores !== null && cores >= 8) {
+        return "full";
+      }
+      return "balanced";
+    };
+
+    const updateMotion = () => setMotionLevel(getMotionLevel());
+    updateMotion();
+    const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    motionPreference?.addEventListener?.("change", updateMotion);
+    window.addEventListener("pageshow", updateMotion);
+    return () => {
+      motionPreference?.removeEventListener?.("change", updateMotion);
+      window.removeEventListener("pageshow", updateMotion);
+    };
+  }, []);
 
   const copyDiscord = async () => {
     try {
@@ -39,7 +68,7 @@ function App() {
   };
 
   return (
-    <main className="site-shell" id="home">
+    <main className={`site-shell motion-${motionLevel}`} id="home" data-motion={motionLevel}>
       <div className="ambient ambient-one" aria-hidden="true" />
       <div className="ambient ambient-two" aria-hidden="true" />
       <div className="star-field" aria-hidden="true" />

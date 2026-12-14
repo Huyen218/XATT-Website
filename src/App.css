@@ -11,3 +11,32 @@
 @media(max-width:760px){.topbar{height:65px;padding:0 18px}.wordmark{font-size:29px}.topbar-note{font-size:8px;letter-spacing:1.4px}.hero-section{min-height:auto;padding:25px 17px 62px}.avatar-stage{width:min(100%,340px);height:205px;margin-bottom:1px}.avatar-ring{width:150px;height:150px}.orbit-a{width:320px;height:84px}.orbit-b{width:295px;height:145px}.orbit-dot{right:37px;top:24px}.orbit-label{font-size:7px}.intro-copy h1{font-size:clamp(38px,10vw,52px);letter-spacing:-2px}.intro-copy h2{font-size:clamp(15px,4vw,19px);margin-top:10px}.intro-copy>p{font-size:12px;margin-top:12px}.desktop-break{display:none}.hero-actions{gap:8px;margin-top:17px}.pill-button{min-height:40px;padding:0 14px;font-size:11px;gap:7px}.social-dock-wrap{margin-top:24px}.social-dock{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.social-card{min-height:72px;border-radius:12px}.social-name{font-size:10px}.discord-status{font-size:8px;margin-top:8px}.scroll-cue{bottom:18px;font-size:7px}.games-section{padding:54px 17px 52px}.section-title{margin-bottom:15px}.section-title h2{font-size:25px}.section-title p{font-size:11px}.playing-state{font-size:7px;letter-spacing:.7px}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.game-card{border-radius:14px}.game-art{height:130px}.game-info{padding:10px 10px 12px}.game-info h3{font-size:12px}.game-info p{font-size:9px}.game-arrow{width:24px;height:24px;flex-basis:24px}.site-footer{padding:27px 17px 25px}.about-modal{padding:28px 22px}.about-modal h2{font-size:26px}}
 @media(max-width:390px){.hero-section{padding-left:12px;padding-right:12px}.avatar-stage{height:190px}.avatar-ring{width:138px;height:138px}.orbit-a{width:290px}.orbit-b{width:260px}.intro-copy h1{font-size:37px}.social-dock{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.social-card{min-height:68px}.hero-actions{gap:6px}.pill-button{padding:0 11px;font-size:10px}.game-art{height:112px}.game-info h3{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Adaptive motion: effects use compositor-friendly transform/opacity only. */
+@keyframes orbit-drift-a{from{transform:translate(-50%,-50%) rotate(-15deg)}to{transform:translate(-50%,-50%) rotate(345deg)}}
+@keyframes orbit-drift-b{from{transform:translate(-50%,-50%) rotate(23deg)}to{transform:translate(-50%,-50%) rotate(-337deg)}}
+@keyframes soft-pulse{0%,100%{opacity:.68}50%{opacity:1}}
+@keyframes star-breathe{0%,100%{opacity:.2}50%{opacity:.38}}
+
+/* Default/balanced tier: restrained movement for most devices. */
+.motion-balanced .orbit-a{animation:orbit-drift-a 34s linear infinite}
+.motion-balanced .orbit-b{animation:orbit-drift-b 46s linear infinite}
+.motion-balanced .orbit-dot{animation:soft-pulse 3.8s ease-in-out infinite}
+.motion-balanced .star-field{animation:star-breathe 8s ease-in-out infinite}
+
+/* Full tier is enabled only when the browser reports stronger hardware. */
+.motion-full .orbit-a{animation:orbit-drift-a 22s linear infinite}
+.motion-full .orbit-b{animation:orbit-drift-b 30s linear infinite}
+.motion-full .orbit-dot{animation:soft-pulse 2.5s ease-in-out infinite}
+.motion-full .star-field{animation:star-breathe 6s ease-in-out infinite}
+.motion-full .ambient{opacity:.2}
+
+/* Lite tier: no continuous motion and no expensive blurred ambient layers. */
+.motion-lite .orbit-a,.motion-lite .orbit-b,.motion-lite .orbit-dot,.motion-lite .star-field{animation:none!important}
+.motion-lite .ambient{display:none}
+.motion-lite .avatar-ring{box-shadow:0 0 0 6px #a5f45c0b}
+
+/* Touch devices avoid hover-only movement; tap feedback remains immediate. */
+@media(hover:none){.pill-button:hover,.social-card:hover,.game-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.motion-balanced *, .motion-full *, .motion-lite *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
