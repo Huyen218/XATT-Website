@@ -752,78 +752,192 @@
 @media (prefers-reduced-motion: reduce) {
 }
 
-/* === XATT deep-space atmosphere: layered nebula, distant planet and star depth === */
+
+
+/* =========================================================
+   XATT — CINEMATIC GALAXY DEPTH
+   Layered nebula, distant star haze and subtle shooting stars.
+   Keeps existing layout, components and interaction untouched.
+   ========================================================= */
+
+.site-shell {
+  background:
+    radial-gradient(ellipse at 50% 7%, rgba(102, 91, 202, .25), transparent 43%),
+    radial-gradient(ellipse at 12% 46%, rgba(42, 104, 177, .19), transparent 40%),
+    radial-gradient(ellipse at 86% 70%, rgba(121, 66, 169, .20), transparent 39%),
+    linear-gradient(180deg, #070a19 0%, #0a0d24 48%, #080a1a 100%);
+}
+
 .space-depth {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
   overflow: hidden;
-  isolation: isolate;
+  pointer-events: none;
   opacity: 1;
   background:
-    radial-gradient(ellipse at 50% 22%, rgba(105, 139, 255, .13), transparent 42%),
-    radial-gradient(ellipse at 78% 56%, rgba(154, 102, 218, .11), transparent 35%),
-    radial-gradient(ellipse at 18% 78%, rgba(53, 158, 190, .09), transparent 38%);
+    radial-gradient(ellipse 44% 25% at 24% 22%, rgba(70, 99, 190, .20), transparent 72%),
+    radial-gradient(ellipse 38% 28% at 78% 32%, rgba(132, 75, 188, .19), transparent 72%),
+    radial-gradient(ellipse 48% 30% at 48% 72%, rgba(35, 115, 157, .13), transparent 75%);
 }
-.space-depth::before {
-  content: "";
-  position: absolute;
-  width: clamp(220px, 34vw, 470px);
-  aspect-ratio: 1;
-  right: clamp(-150px, 5vw, 90px);
-  top: clamp(180px, 28vh, 360px);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 34% 30%, rgba(205, 218, 255, .82) 0%, rgba(131, 155, 231, .45) 5%, rgba(91, 111, 190, .2) 18%, rgba(47, 57, 112, .12) 42%, transparent 69%);
-  box-shadow: 0 0 55px rgba(110, 133, 235, .12), inset -24px -18px 55px rgba(4, 8, 28, .5);
-  opacity: .34;
-  filter: blur(1px);
-  animation: distant-world-float 34s ease-in-out infinite alternate;
-  pointer-events: none;
-}
+
+.space-depth::before,
 .space-depth::after {
   content: "";
   position: absolute;
-  inset: -18%;
-  background:
-    radial-gradient(ellipse at 23% 30%, rgba(69, 111, 210, .13), transparent 22%),
-    radial-gradient(ellipse at 68% 38%, rgba(150, 91, 204, .12), transparent 25%),
-    radial-gradient(ellipse at 48% 76%, rgba(51, 157, 187, .09), transparent 27%);
-  filter: blur(34px);
-  opacity: .8;
-  transform: rotate(-8deg) scale(1.04);
-  animation: nebula-cloud-drift 48s ease-in-out infinite alternate;
+  inset: -16%;
   pointer-events: none;
 }
+
+.space-depth::before {
+  opacity: .78;
+  background:
+    radial-gradient(ellipse 24% 13% at 18% 34%, rgba(74, 111, 208, .20), transparent 75%),
+    radial-gradient(ellipse 31% 15% at 72% 26%, rgba(146, 91, 205, .18), transparent 76%),
+    radial-gradient(ellipse 27% 16% at 60% 69%, rgba(61, 126, 190, .15), transparent 78%),
+    radial-gradient(ellipse 19% 12% at 88% 83%, rgba(116, 76, 181, .13), transparent 78%);
+  filter: blur(34px);
+  transform: translate3d(0, 0, 0) scale(1.04);
+  animation: xatt-nebula-drift 48s ease-in-out infinite alternate;
+}
+
+.space-depth::after {
+  opacity: .55;
+  background:
+    radial-gradient(ellipse 34% 10% at 38% 45%, rgba(100, 128, 220, .11), transparent 80%),
+    radial-gradient(ellipse 22% 9% at 82% 57%, rgba(177, 119, 226, .10), transparent 80%),
+    radial-gradient(ellipse 30% 12% at 12% 82%, rgba(46, 142, 181, .10), transparent 82%);
+  filter: blur(52px);
+  transform: translate3d(0, 0, 0);
+  animation: xatt-nebula-breathe 34s ease-in-out infinite alternate;
+}
+
+.ambient {
+  filter: blur(76px);
+  opacity: .22;
+  mix-blend-mode: screen;
+}
+.ambient-one {
+  width: min(46vw, 580px);
+  height: min(46vw, 580px);
+  top: 9%;
+  left: -22%;
+  background: radial-gradient(circle, rgba(72, 111, 219, .48), transparent 68%);
+  animation: xatt-ambient-float 42s ease-in-out infinite alternate;
+}
+.ambient-two {
+  width: min(42vw, 520px);
+  height: min(42vw, 520px);
+  top: 42%;
+  right: -20%;
+  background: radial-gradient(circle, rgba(153, 89, 207, .42), transparent 68%);
+  animation: xatt-ambient-float 50s ease-in-out infinite alternate-reverse;
+}
+
+/* Three visual star distances: tiny distant points, mid stars, bright foreground stars. */
 .star-field {
-  opacity: .72;
+  opacity: .66;
   background-image:
     radial-gradient(1px 1px at 7% 13%, #e7f4ff 98%, transparent),
     radial-gradient(1.5px 1.5px at 19% 39%, #c8e6ff 98%, transparent),
-    radial-gradient(1px 1px at 31% 17%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 31% 17%, #ffffff 98%, transparent),
     radial-gradient(1.5px 1.5px at 46% 58%, #d9dcff 98%, transparent),
     radial-gradient(1px 1px at 61% 26%, #e8f5ff 98%, transparent),
     radial-gradient(1.5px 1.5px at 74% 66%, #d5e5ff 98%, transparent),
-    radial-gradient(1px 1px at 88% 21%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 88% 21%, #ffffff 98%, transparent),
     radial-gradient(1.5px 1.5px at 94% 79%, #d5e8ff 98%, transparent);
   background-size: 100% 720px;
-  animation: cosmic-stars-drift 52s linear infinite, cosmic-stars-twinkle 7s ease-in-out infinite alternate;
+  animation: cosmic-stars-drift 70s linear infinite, cosmic-stars-twinkle 8s ease-in-out infinite alternate;
+  will-change: background-position, opacity;
 }
 .star-field-far {
-  opacity: .24;
+  opacity: .28;
+  background-image:
+    radial-gradient(2px 2px at 13% 29%, #c4d8ff 98%, transparent),
+    radial-gradient(2px 2px at 39% 74%, #e4dcff 98%, transparent),
+    radial-gradient(2px 2px at 67% 12%, #d4eaff 98%, transparent),
+    radial-gradient(2px 2px at 91% 53%, #d6dfff 98%, transparent);
   background-size: 680px 590px;
-  animation: far-stars-drift 125s linear infinite, cosmic-stars-twinkle 12s ease-in-out infinite alternate-reverse;
+  animation: far-stars-drift 125s linear infinite, cosmic-stars-twinkle 11s ease-in-out infinite alternate-reverse;
 }
-@keyframes distant-world-float {
-  from { transform: translate3d(0, 0, 0) scale(.98); }
-  to { transform: translate3d(-24px, 18px, 0) scale(1.035); }
+
+/* A few soft foreground stars give the scene a sense of scale. */
+.star-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .48;
+  background-image:
+    radial-gradient(2px 2px at 23% 31%, rgba(213, 230, 255, .9) 98%, transparent),
+    radial-gradient(2.5px 2.5px at 77% 48%, rgba(224, 216, 255, .9) 98%, transparent),
+    radial-gradient(2px 2px at 56% 84%, rgba(205, 232, 255, .85) 98%, transparent);
+  background-size: 930px 760px;
+  animation: xatt-foreground-stars 95s linear infinite;
 }
-@keyframes nebula-cloud-drift {
-  from { transform: translate3d(-1.5%, -1%, 0) rotate(-8deg) scale(1.04); opacity: .52; }
-  to { transform: translate3d(1.5%, 1%, 0) rotate(-3deg) scale(1.1); opacity: .9; }
+
+/* Occasional cinematic shooting stars, deliberately subtle and infrequent. */
+.site-shell::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 12%;
+  left: -24%;
+  width: 150px;
+  height: 1px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(191, 221, 255, .95), transparent);
+  box-shadow: 0 0 9px 1px rgba(139, 185, 255, .55);
+  transform: rotate(-24deg);
+  animation: xatt-shooting-star 18s linear infinite;
 }
-@media (max-width: 700px) {
-  .space-depth::before { width: 230px; right: -125px; top: 310px; opacity: .2; }
-  .space-depth::after { filter: blur(24px); opacity: .55; }
-  .star-field { opacity: .56; }
+
+@keyframes xatt-nebula-drift {
+  0% { transform: translate3d(-1.5%, -1%, 0) scale(1.02) rotate(-1deg); }
+  50% { transform: translate3d(1.5%, 1%, 0) scale(1.07) rotate(1deg); }
+  100% { transform: translate3d(-.5%, 2%, 0) scale(1.04) rotate(-.5deg); }
+}
+@keyframes xatt-nebula-breathe {
+  from { opacity: .34; transform: translate3d(-1%, 1%, 0) scale(.98); }
+  to { opacity: .62; transform: translate3d(1%, -1%, 0) scale(1.06); }
+}
+@keyframes xatt-ambient-float {
+  from { transform: translate3d(-2%, -1%, 0) scale(.96); }
+  to { transform: translate3d(3%, 2%, 0) scale(1.06); }
+}
+@keyframes xatt-foreground-stars {
+  from { background-position: 0 0; opacity: .28; }
+  50% { opacity: .55; }
+  to { background-position: 160px 90px; opacity: .35; }
+}
+@keyframes xatt-shooting-star {
+  0%, 68%, 100% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-24deg); }
+  70% { opacity: .72; }
+  76% { opacity: 0; transform: translate3d(145vw, 44vh, 0) rotate(-24deg); }
+}
+
+/* Mobile: preserve the atmosphere while reducing blur and animation workload. */
+@media (max-width: 760px) {
+  .space-depth::before { filter: blur(24px); animation-duration: 70s; opacity: .62; }
+  .space-depth::after { filter: blur(32px); animation-duration: 52s; opacity: .38; }
+  .ambient { filter: blur(42px); opacity: .14; }
+  .star-field { animation-duration: 100s, 12s; }
+  .star-field-far { animation-duration: 150s, 16s; opacity: .22; }
+  .star-field::after { opacity: .28; }
+  .site-shell::after { animation-duration: 26s; width: 105px; }
+}
+@media (max-width: 420px) {
+  .space-depth::before { filter: blur(19px); opacity: .52; }
+  .space-depth::after { filter: blur(25px); opacity: .30; }
+  .ambient { opacity: .10; }
+  .site-shell::after { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .space-depth::before, .space-depth::after { animation: none !important; }
+  .space-depth::before, .space-depth::after,
+  .ambient-one, .ambient-two, .star-field,
+  .star-field-far, .star-field::after, .site-shell::after {
+    animation: none !important;
+    will-change: auto !important;
+  }
 }
